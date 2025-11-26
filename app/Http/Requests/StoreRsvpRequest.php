@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class StoreRsvpRequest extends FormRequest
+{
+    public function authorize(): bool
+    {
+        // Public can create RSVP
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            'full_name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'will_attend' => ['required', 'in:yes,no'],
+        ];
+    }
+}
